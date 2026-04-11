@@ -6,7 +6,6 @@ import {
   ButtonBuilder,
   ButtonStyle,
   TextChannel,
-  GuildMember,
 } from 'discord.js';
 import type { Command } from '../types.js';
 import { getGuildConfig, updateGuildConfig } from '../utils/config.js';

@@ -1,4 +1,4 @@
-import { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder, TextChannel } from 'discord.js';
+import { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder, TextChannel, GuildMember } from 'discord.js';
 import type { Command } from '../types.js';
 import { getGuildConfig, updateGuildConfig } from '../utils/config.js';
 
@@ -87,11 +87,7 @@ const qotd: Command = {
     const config = getGuildConfig(guild.id);
 
     if (sub === 'setup') {
-      if (
-        !(interaction.member as import('discord.js').GuildMember).permissions.has(
-          PermissionFlagsBits.ManageGuild,
-        )
-      ) {
+      if (!(interaction.member as GuildMember).permissions.has(PermissionFlagsBits.ManageGuild)) {
         await interaction.reply({ content: 'Manage Server permission required.', ephemeral: true });
         return;
       }
@@ -114,11 +110,7 @@ const qotd: Command = {
     }
 
     if (sub === 'post') {
-      if (
-        !(interaction.member as import('discord.js').GuildMember).permissions.has(
-          PermissionFlagsBits.ManageGuild,
-        )
-      ) {
+      if (!(interaction.member as GuildMember).permissions.has(PermissionFlagsBits.ManageGuild)) {
         await interaction.reply({ content: 'Manage Server permission required.', ephemeral: true });
         return;
       }

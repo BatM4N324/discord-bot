@@ -26,7 +26,7 @@ const nick: Command = {
     }
 
     if (!target.manageable) {
-      await interaction.reply({ content: 'I cannot modify that member\'s nickname (they may outrank me).', ephemeral: true });
+      await interaction.reply({ content: "I cannot modify that member's nickname (they may outrank me).", ephemeral: true });
       return;
     }
 

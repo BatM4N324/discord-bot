@@ -36,6 +36,7 @@ const clearwarnings: Command = {
       target: target.tag,
       targetId: target.id,
       moderator: interaction.user.tag,
+      reason: 'All warnings cleared',
       color: 0x22c55e,
     });
   },

@@ -67,7 +67,6 @@ const roblox: Command = {
     const username = interaction.options.getString('username', true).trim();
 
     try {
-      // Search for user
       const search = await fetchJson<SearchResult>(
         `https://users.roblox.com/v1/users/search?keyword=${encodeURIComponent(username)}&limit=6`,
       );
@@ -77,12 +76,10 @@ const roblox: Command = {
         return;
       }
 
-      // Find exact match first, then fall back to first result
       const match =
         search.data.find(u => u.name.toLowerCase() === username.toLowerCase()) ?? search.data[0];
       const userId = match.id;
 
-      // Fetch full user info, counts, and avatar in parallel
       const [user, friendCount, followerCount, followingCount, presence, thumbnail] =
         await Promise.allSettled([
           fetchJson<RobloxUser>(`https://users.roblox.com/v1/users/${userId}`),
