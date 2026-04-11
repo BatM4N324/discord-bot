@@ -6,7 +6,6 @@ import {
   TextInputStyle,
   ActionRowBuilder,
   TextChannel,
-  GuildMember,
 } from 'discord.js';
 import type { Command } from '../types.js';
 

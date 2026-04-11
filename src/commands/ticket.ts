@@ -8,7 +8,6 @@ import {
   ButtonBuilder,
   ButtonStyle,
   GuildMember,
-  PermissionsBitField,
 } from 'discord.js';
 import type { Command } from '../types.js';
 import { getGuildConfig, updateGuildConfig } from '../utils/config.js';

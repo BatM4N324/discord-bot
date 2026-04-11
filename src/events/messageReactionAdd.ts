@@ -6,7 +6,6 @@ import { getStarboardEntry, setStarboardEntry } from '../utils/starboard.js';
 export async function handleReactionAdd(reaction: MessageReaction | PartialMessageReaction, user: User | PartialUser): Promise<void> {
   if (user.bot) return;
 
-  // Fetch partial data
   try {
     if (reaction.partial) await reaction.fetch();
     if (reaction.message.partial) await reaction.message.fetch();
@@ -20,14 +19,12 @@ export async function handleReactionAdd(reaction: MessageReaction | PartialMessa
   const config = getGuildConfig(guild.id);
   const message = reaction.message;
 
-  // Giveaway entry via button reaction (legacy) — handled via buttons
-  // But also check if it's a giveaway message
+  // Giveaway entry via reaction
   if (reaction.emoji.name === '🎉') {
     const giveaway = getGiveaway(message.id);
     if (giveaway && !giveaway.ended) {
-      const result = toggleEntry(message.id, user.id);
+      toggleEntry(message.id, user.id);
       const updatedGiveaway = getGiveaway(message.id)!;
-      // Update embed entry count
       try {
         const embed = EmbedBuilder.from(message.embeds[0]);
         const fields = embed.data.fields ?? [];
@@ -45,10 +42,7 @@ export async function handleReactionAdd(reaction: MessageReaction | PartialMessa
     const threshold = config.starboard_threshold;
     const starCount = reaction.count ?? 0;
 
-    // Don't star the bot's own starboard messages
     if (message.channelId === config.starboard_channel) return;
-
-    // Only post when hitting the threshold
     if (starCount < threshold) return;
 
     const existingId = getStarboardEntry(guild.id, message.id);
@@ -77,12 +71,10 @@ export async function handleReactionAdd(reaction: MessageReaction | PartialMessa
     const content = `⭐ **${starCount}** in <#${message.channelId}>`;
 
     if (existingId) {
-      // Update existing starboard entry
       try {
         const sbMsg = await starboardChannel.messages.fetch(existingId);
         await sbMsg.edit({ content, embeds: [embed] });
       } catch {
-        // Message deleted, create new
         const newMsg = await starboardChannel.send({ content, embeds: [embed] });
         setStarboardEntry(guild.id, message.id, newMsg.id);
       }
@@ -109,7 +101,6 @@ export async function handleReactionRemove(reaction: MessageReaction | PartialMe
   const config = getGuildConfig(guild.id);
   const message = reaction.message;
 
-  // Update starboard count on star removal
   if (reaction.emoji.name === '⭐' && config.starboard_channel) {
     if (message.channelId === config.starboard_channel) return;
     const existingId = getStarboardEntry(guild.id, message.id);
@@ -121,7 +112,6 @@ export async function handleReactionRemove(reaction: MessageReaction | PartialMe
     const starCount = reaction.count ?? 0;
 
     if (starCount < config.starboard_threshold) {
-      // Below threshold, remove from starboard
       try {
         const sbMsg = await starboardChannel.messages.fetch(existingId);
         await sbMsg.delete();

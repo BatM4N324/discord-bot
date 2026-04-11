@@ -138,7 +138,6 @@ export async function handleMessage(message: Message, hasContent = true): Promis
 async function handleModmailDM(message: Message): Promise<void> {
   const client = message.client as BotClient;
 
-  // Find a guild where the bot can create modmail for this user
   for (const guild of client.guilds.cache.values()) {
     const config = getGuildConfig(guild.id);
     if (!config.modmail_category) continue;
@@ -146,7 +145,6 @@ async function handleModmailDM(message: Message): Promise<void> {
     const existingChannelId = config.modmail_threads[message.author.id];
 
     if (existingChannelId) {
-      // Forward to existing channel
       const channel = guild.channels.cache.get(existingChannelId) as TextChannel | undefined;
       if (channel) {
         const embed = new EmbedBuilder()
@@ -160,7 +158,6 @@ async function handleModmailDM(message: Message): Promise<void> {
       }
     }
 
-    // Create new modmail channel
     try {
       const category = guild.channels.cache.get(config.modmail_category);
       if (!category) continue;

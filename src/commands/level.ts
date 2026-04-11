@@ -17,7 +17,6 @@ import {
   resetUserLevel,
   xpProgress,
   makeProgressBar,
-  totalXpForLevel,
 } from '../utils/levels.js';
 import { getGuildConfig, updateGuildConfig } from '../utils/config.js';
 
@@ -225,8 +224,8 @@ const level: Command = {
       const multiplier = interaction.options.getNumber('multiplier');
       const updates: Partial<import('../utils/config.js').GuildConfig> = {};
       if (channel !== null) updates.level_channel = channel?.id;
-      if (announce !== null) updates.level_announce = announce;
-      if (multiplier !== null) updates.xp_multiplier = multiplier;
+      if (announce !== null) updates.level_announce = announce ?? true;
+      if (multiplier !== null) updates.xp_multiplier = multiplier ?? 1;
       updateGuildConfig(guild.id, updates);
       await interaction.reply({ content: 'Leveling settings updated.', ephemeral: true });
     }

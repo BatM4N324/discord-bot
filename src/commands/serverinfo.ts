@@ -23,7 +23,7 @@ const serverinfo: Command = {
     const textChannels = guild.channels.cache.filter(c => c.type === ChannelType.GuildText).size;
     const voiceChannels = guild.channels.cache.filter(c => c.type === ChannelType.GuildVoice).size;
     const categories = guild.channels.cache.filter(c => c.type === ChannelType.GuildCategory).size;
-    const roles = guild.roles.cache.size - 1; // exclude @everyone
+    const roles = guild.roles.cache.size - 1;
     const emojis = guild.emojis.cache.size;
     const boosters = guild.premiumSubscriptionCount ?? 0;
 

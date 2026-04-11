@@ -1,5 +1,4 @@
 import { SlashCommandBuilder, EmbedBuilder, version as djsVersion } from 'discord.js';
-import { execSync } from 'child_process';
 import type { Command } from '../types.js';
 
 const botinfo: Command = {
@@ -16,7 +15,7 @@ const botinfo: Command = {
     const memUsage = process.memoryUsage();
     const memMB = (memUsage.heapUsed / 1024 / 1024).toFixed(1);
 
-    let nodeVersion = process.version;
+    const nodeVersion = process.version;
 
     const embed = new EmbedBuilder()
       .setColor(0x6366f1)

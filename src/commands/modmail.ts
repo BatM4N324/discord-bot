@@ -2,7 +2,6 @@ import {
   SlashCommandBuilder,
   PermissionFlagsBits,
   EmbedBuilder,
-  CategoryChannel,
   TextChannel,
   ChannelType,
 } from 'discord.js';
@@ -69,7 +68,6 @@ const modmail: Command = {
         return;
       }
 
-      // Try to DM the user
       try {
         const user = await interaction.client.users.fetch(userId);
         const closeEmbed = new EmbedBuilder()
